@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Vest Portfolio JSON Reader",
+  "version": "1.5.0",
+  "description": "Chrome extension that compiles live Vest Markets WebSocket, SSE, REST API, and DOM state and relays it to the local MCP bridge.",
+  "permissions": ["activeTab", "alarms", "scripting"],
+  "host_permissions": ["https://next.vestmarkets.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://next.vestmarkets.com/*"],
+      "js": ["page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://next.vestmarkets.com/*"],
+      "js": ["feed-relay.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://next.vestmarkets.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Vest JSON Snapshot"
+  }
+}
